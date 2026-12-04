@@ -14,4 +14,12 @@ export default defineConfig({
       "/auth": { target: backend, changeOrigin: true },
     },
   },
+  // Assignment 4 unit tests (npm test). Vitest is the Jest-compatible test runner for Vite:
+  // test(), expect() and the React Testing Library work the same way as in the Jest lecture.
+  test: {
+    environment: "jsdom", // virtual browser DOM for render()
+    globals: true,        // use test / expect / describe without importing them (like Jest)
+    setupFiles: "./src/tests/setup.js",
+    reporters: ["verbose"], // list every test name in the result
+  },
 });

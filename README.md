@@ -38,6 +38,23 @@ React (Vite) frontend connected to an Express + MongoDB backend with JWT authent
    - Development (React on http://localhost:5173, API on :3000): `npm --prefix client run dev`
    - Built version on one port (http://localhost:3000): `npm run build` then `npm start`
 
+## Unit tests
+
+Vitest (Jest-compatible runner for Vite) + React Testing Library, 22 tests in `client/src/tests/`.
+API modules are mocked, so the tests never call the real backend or change MongoDB.
+
+```bash
+npm test
+```
+
+| File | What it checks |
+|---|---|
+| `validateContact.test.js` | Contact form rules: required fields, email, phone digits, message length |
+| `Contact.test.jsx` | Contact page: error messages, trimmed data sent to `POST /api/contacts`, server error |
+| `Signin.test.jsx` | Sign In page: empty fields, wrong password message, session saved after sign-in |
+| `Education.test.jsx` | Education page: records loaded from the API, status labels, guest / user / admin buttons |
+| `Layout.test.jsx` | Navigation: page links, guest vs admin menu, Sign Out |
+
 ## Test accounts
 
 - **Admin**: the `ADMIN_EMAIL` / `ADMIN_PASSWORD` values in your `.env` (created by `npm run seed:admin`).
