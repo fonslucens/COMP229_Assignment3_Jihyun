@@ -1,5 +1,10 @@
 import { Link } from "react-router-dom";
 import { profile } from "./data/portfolio.js";
+// Imported images get a content hash in their file name after `vite build`,
+// so the browser can cache them for a long time (see server/express.js).
+import portraitJpg from "./assets/portrait.jpg";
+import portrait480 from "./assets/portrait-480.webp";
+import portrait800 from "./assets/portrait-800.webp";
 
 export default function About() {
   return (
@@ -19,7 +24,12 @@ export default function About() {
         </div>
         <figure className="portrait-frame">
           {/* This is the actual portrait supplied by Jihyun, not a generated image. */}
-          <img className="portrait" src={profile.portrait} alt={`Portrait of ${profile.name}`} width="1200" height="1500" />
+          {/* Performance: small WebP files (43 KB / 116 KB) instead of the original 735 KB JPEG.
+              The browser picks the size it needs; older browsers fall back to the JPEG. */}
+          <picture>
+            <source type="image/webp" srcSet={`${portrait480} 480w, ${portrait800} 800w`} sizes="(max-width: 720px) 390px, 420px" />
+            <img className="portrait" src={portraitJpg} alt={`Portrait of ${profile.name}`} width="800" height="1000" decoding="async" />
+          </picture>
           <figcaption>{profile.name}</figcaption>
         </figure>
       </div>

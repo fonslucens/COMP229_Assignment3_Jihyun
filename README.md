@@ -55,6 +55,20 @@ npm test
 | `Education.test.jsx` | Education page: records loaded from the API, status labels, guest / user / admin buttons |
 | `Layout.test.jsx` | Navigation: page links, guest vs admin menu, Sign Out |
 
+## Performance optimization
+
+Measured with Lighthouse (Chrome DevTools, Navigation, Desktop).
+
+| Change | Where | Result |
+|---|---|---|
+| Portrait resized to 480 / 800 px and converted to WebP (`<picture>` + `srcset`), JPEG fallback | `client/src/about.jsx`, `client/src/assets/` | About page download 835 KB → 142 KB |
+| Lazy loading (`React.lazy` + `Suspense`) for every page except Home and About | `client/MainRouter.jsx` | Page code is downloaded only when the page is opened |
+| React libraries in a separate `vendor` file | `client/vite.config.js` | Stays cached when only the portfolio code changes |
+| Long browser caching for fingerprinted files (`/assets`, 1 year), `index.html` always re-checked | `server/express.js` | Faster repeat visits |
+| `min-height` on the page area | `client/src/index.css` | No layout shift while a page loads (CLS 0) |
+| Valid `robots.txt` | `client/public/robots.txt` | SEO 92 → 100 |
+| Brand link uses its visible text as its accessible name | `client/components/Layout.jsx` | Lighthouse accessibility check passes |
+
 ## Test accounts
 
 - **Admin**: the `ADMIN_EMAIL` / `ADMIN_PASSWORD` values in your `.env` (created by `npm run seed:admin`).

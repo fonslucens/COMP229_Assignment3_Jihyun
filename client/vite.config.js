@@ -14,6 +14,17 @@ export default defineConfig({
       "/auth": { target: backend, changeOrigin: true },
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // Performance: React libraries go in their own "vendor" file. It rarely changes,
+        // so browsers can keep it cached when only the portfolio code is updated.
+        manualChunks(id) {
+          if (/node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id)) return "vendor";
+        },
+      },
+    },
+  },
   // Assignment 4 unit tests (npm test). Vitest is the Jest-compatible test runner for Vite:
   // test(), expect() and the React Testing Library work the same way as in the Jest lecture.
   test: {

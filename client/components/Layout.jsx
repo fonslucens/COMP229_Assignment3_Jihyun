@@ -26,7 +26,7 @@ export default function Layout() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
-        <Link to="/" className="brand" aria-label="Jihyun Kim — Home">
+        <Link to="/" className="brand">
           {/* Original initials mark: no third-party company logo is used. */}
           <span className="brand-mark" aria-hidden="true">{profile.initials}</span>
           <span className="brand-name">{profile.name}<small>SOFTWARE &amp; DATA</small></span>

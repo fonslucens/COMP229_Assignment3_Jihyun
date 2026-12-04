@@ -25,7 +25,15 @@ app.use(compress());
 app.use(helmet());
 app.use(cors({ origin: ['http://localhost:5173', 'http://127.0.0.1:5173'], credentials: true }));
 
-if (hasClientBuild) app.use(express.static(CLIENT_DIST));
+// Performance (browser caching): files in /assets have a content hash in their name
+// (index-CRh6uPhG.js), so they can be cached for a year. index.html is always re-checked
+// so a new deployment is picked up right away; images are cached for one day.
+const cacheHeaders = (res, filePath) => {
+  if (filePath.includes(`${path.sep}assets${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  else if (filePath.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+  else res.setHeader('Cache-Control', 'public, max-age=86400');
+};
+if (hasClientBuild) app.use(express.static(CLIENT_DIST, { setHeaders: cacheHeaders }));
 else app.get('/', (req, res) => res.json({ message: 'Welcome to My Portfolio application.' }));
 app.use('/', contactRoutes);
 app.use('/', projectRoutes);

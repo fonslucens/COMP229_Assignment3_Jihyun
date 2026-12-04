@@ -12,8 +12,7 @@ export const profile = {
     "I am a Software Engineering Technology – Artificial Intelligence student at Centennial College. I am developing my skills in web applications, relational databases, and requirements analysis, with an interest in fintech and user-centred products.",
   mission:
     "My goal is to turn user needs into clear, useful software and make information easier to understand and act on.",
-  // User-supplied portrait; served directly from client/public/images.
-  portrait: "/images/portrait.jpg",
+  // User-supplied portrait: client/src/assets/portrait-*.webp and portrait.jpg, imported in about.jsx.
   resume: "/documents/Jihyun_Kim_Resume.pdf",
   contactIntroduction:
     "I welcome conversations about co-op opportunities, student projects, and ways to contribute to web development, data, or business analysis.",

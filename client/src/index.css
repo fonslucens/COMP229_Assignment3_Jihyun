@@ -28,7 +28,8 @@ figcaption { font-size: .77rem; line-height: 1.55; color: var(--muted); padding:
 nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
 .nav-link { font-size: .88rem; text-decoration: none; padding: 10px 12px; border-radius: 7px; }
 .nav-link:hover, .nav-link.active { background: #e6ede6; color: #173e36; }
-.page-shell { max-width: 1240px; padding: 0 36px; margin: auto; min-height: 72vh; }
+/* min-height keeps the footer below the screen while a lazy-loaded page appears (no layout shift / CLS). */
+.page-shell { max-width: 1240px; padding: 0 36px; margin: auto; min-height: calc(100vh - 80px); }
 .section { padding: 66px 0; }
 .eyebrow { font-size: .7rem; letter-spacing: .16em; font-weight: 700; color: var(--green); margin-bottom: 18px; text-transform: uppercase; }
 .hero { display: grid; grid-template-columns: 1.7fr 1fr; gap: 76px; align-items: center; padding: 86px 0 74px; }
