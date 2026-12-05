@@ -17,3 +17,7 @@ __MACOSX/
 /tests/
 /client/tests/
 /README_KO.md
+# Cypress run output
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/

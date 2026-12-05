@@ -55,6 +55,22 @@ npm test
 | `Education.test.jsx` | Education page: records loaded from the API, status labels, guest / user / admin buttons |
 | `Layout.test.jsx` | Navigation: page links, guest vs admin menu, Sign Out |
 
+## E2E tests (Cypress)
+
+1. Recorded with Chrome DevTools **Recorder** on the deployed site → `cypress/recordings/portfolio-e2e.json`
+2. Converted to Cypress code: `npx @cypress/chrome-recorder cypress/recordings/portfolio-e2e.json`
+   (raw output: `cypress/recordings/portfolio-e2e.generated.js`)
+3. Final test: `cypress/integration/portfolio-e2e.cy.js` – visits every page, checks the Contact form
+   validation and message, and the Sign In validation. `POST /api/contacts` is intercepted, so the test
+   never saves a message in MongoDB.
+
+```bash
+npm run cypress            # Cypress app (choose E2E Testing > portfolio-e2e.cy.js)
+npm run cypress:headless   # run in the terminal, video saved to cypress/videos
+```
+
+Runs against https://jihyun-portfolio.onrender.com by default (`CYPRESS_BASE_URL=http://localhost:3000` for a local server).
+
 ## Performance optimization
 
 Measured with Lighthouse (Chrome DevTools, Navigation, Desktop).

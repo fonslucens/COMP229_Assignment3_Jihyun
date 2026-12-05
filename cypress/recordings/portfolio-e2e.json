@@ -1,0 +1,527 @@
+{
+    "title": "portfolio-e2e",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 1257,
+            "height": 827,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://jihyun-portfolio.onrender.com/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://jihyun-portfolio.onrender.com/",
+                    "title": "Jihyun Kim | Software & Data Portfolio"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/About Me"
+                ],
+                [
+                    "header a:nth-of-type(2)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/header/nav/a[2]"
+                ],
+                [
+                    "pierce/header a:nth-of-type(2)"
+                ],
+                [
+                    "text/About Me"
+                ]
+            ],
+            "offsetY": 11.75,
+            "offsetX": 41.1640625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Projects"
+                ],
+                [
+                    "a:nth-of-type(3)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/header/nav/a[3]"
+                ],
+                [
+                    "pierce/a:nth-of-type(3)"
+                ],
+                [
+                    "text/Projects"
+                ]
+            ],
+            "offsetY": 15.75,
+            "offsetX": 36.3203125
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Education"
+                ],
+                [
+                    "a:nth-of-type(4)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/header/nav/a[4]"
+                ],
+                [
+                    "pierce/a:nth-of-type(4)"
+                ],
+                [
+                    "text/Education"
+                ]
+            ],
+            "offsetY": 21.75,
+            "offsetX": 40.2734375
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Services"
+                ],
+                [
+                    "a:nth-of-type(5)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/header/nav/a[5]"
+                ],
+                [
+                    "pierce/a:nth-of-type(5)"
+                ],
+                [
+                    "text/Services"
+                ]
+            ],
+            "offsetY": 13.75,
+            "offsetX": 28.65625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Contact Me"
+                ],
+                [
+                    "a:nth-of-type(6)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/header/nav/a[6]"
+                ],
+                [
+                    "pierce/a:nth-of-type(6)"
+                ],
+                [
+                    "text/Contact Me"
+                ]
+            ],
+            "offsetY": 30.75,
+            "offsetX": 48.0546875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Send message"
+                ],
+                [
+                    "button"
+                ],
+                [
+                    "xpath///*[@id=\"main-content\"]/section/div/form/button"
+                ],
+                [
+                    "pierce/button"
+                ],
+                [
+                    "text/Send message"
+                ]
+            ],
+            "offsetY": 17.7109375,
+            "offsetX": 94.2890625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/First Name"
+                ],
+                [
+                    "#firstName"
+                ],
+                [
+                    "xpath///*[@id=\"firstName\"]"
+                ],
+                [
+                    "pierce/#firstName"
+                ]
+            ],
+            "offsetY": 42.2109375,
+            "offsetX": 139.2890625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/First Name"
+                ],
+                [
+                    "#firstName"
+                ],
+                [
+                    "xpath///*[@id=\"firstName\"]"
+                ],
+                [
+                    "pierce/#firstName"
+                ]
+            ],
+            "offsetY": 19.2109375,
+            "offsetX": 124.2890625
+        },
+        {
+            "type": "change",
+            "value": "jihyun",
+            "selectors": [
+                [
+                    "aria/First Name"
+                ],
+                [
+                    "#firstName"
+                ],
+                [
+                    "xpath///*[@id=\"firstName\"]"
+                ],
+                [
+                    "pierce/#firstName"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "Tab"
+        },
+        {
+            "type": "keyUp",
+            "key": "Tab",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "K",
+            "selectors": [
+                [
+                    "aria/Last Name"
+                ],
+                [
+                    "#lastName"
+                ],
+                [
+                    "xpath///*[@id=\"lastName\"]"
+                ],
+                [
+                    "pierce/#lastName"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyUp",
+            "key": "k",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "Kim",
+            "selectors": [
+                [
+                    "aria/Last Name"
+                ],
+                [
+                    "#lastName"
+                ],
+                [
+                    "xpath///*[@id=\"lastName\"]"
+                ],
+                [
+                    "pierce/#lastName"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/First Name"
+                ],
+                [
+                    "#firstName"
+                ],
+                [
+                    "xpath///*[@id=\"firstName\"]"
+                ],
+                [
+                    "pierce/#firstName"
+                ]
+            ],
+            "offsetY": 19.2109375,
+            "offsetX": 17.2890625
+        },
+        {
+            "type": "change",
+            "value": "Jihyun",
+            "selectors": [
+                [
+                    "aria/First Name"
+                ],
+                [
+                    "#firstName"
+                ],
+                [
+                    "xpath///*[@id=\"firstName\"]"
+                ],
+                [
+                    "pierce/#firstName"
+                ],
+                [
+                    "text/jihyun"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Contact Number"
+                ],
+                [
+                    "#contactNumber"
+                ],
+                [
+                    "xpath///*[@id=\"contactNumber\"]"
+                ],
+                [
+                    "pierce/#contactNumber"
+                ]
+            ],
+            "offsetY": 18.2109375,
+            "offsetX": 127.2890625
+        },
+        {
+            "type": "change",
+            "value": "123456789",
+            "selectors": [
+                [
+                    "aria/Contact Number"
+                ],
+                [
+                    "#contactNumber"
+                ],
+                [
+                    "xpath///*[@id=\"contactNumber\"]"
+                ],
+                [
+                    "pierce/#contactNumber"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "Tab"
+        },
+        {
+            "type": "keyUp",
+            "key": "Tab",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "jihyun@example.com",
+            "selectors": [
+                [
+                    "aria/Email Address"
+                ],
+                [
+                    "#email"
+                ],
+                [
+                    "xpath///*[@id=\"email\"]"
+                ],
+                [
+                    "pierce/#email"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "Tab"
+        },
+        {
+            "type": "keyUp",
+            "key": "Tab",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "H",
+            "selectors": [
+                [
+                    "aria/Message"
+                ],
+                [
+                    "#message"
+                ],
+                [
+                    "xpath///*[@id=\"message\"]"
+                ],
+                [
+                    "pierce/#message"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyUp",
+            "key": "h",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "Hi, I'm Jihyun",
+            "selectors": [
+                [
+                    "aria/Message"
+                ],
+                [
+                    "#message"
+                ],
+                [
+                    "xpath///*[@id=\"message\"]"
+                ],
+                [
+                    "pierce/#message"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Send message"
+                ],
+                [
+                    "button"
+                ],
+                [
+                    "xpath///*[@id=\"main-content\"]/section/div/form/button"
+                ],
+                [
+                    "pierce/button"
+                ],
+                [
+                    "text/Send message"
+                ]
+            ],
+            "offsetY": 32.7109375,
+            "offsetX": 77.2890625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Sign In"
+                ],
+                [
+                    "a:nth-of-type(7)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/header/nav/a[7]"
+                ],
+                [
+                    "pierce/a:nth-of-type(7)"
+                ],
+                [
+                    "text/Sign In"
+                ]
+            ],
+            "offsetY": 10.75,
+            "offsetX": 28.6796875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Sign in[role=\"button\"]"
+                ],
+                [
+                    "button"
+                ],
+                [
+                    "xpath///*[@id=\"main-content\"]/section/form/button"
+                ],
+                [
+                    "pierce/button"
+                ]
+            ],
+            "offsetY": 21.5234375,
+            "offsetX": 38.5
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Home"
+                ],
+                [
+                    "nav > a:nth-of-type(1)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/header/nav/a[1]"
+                ],
+                [
+                    "pierce/nav > a:nth-of-type(1)"
+                ],
+                [
+                    "text/Home"
+                ]
+            ],
+            "offsetY": 20.75,
+            "offsetX": 28.6015625
+        }
+    ]
+}
