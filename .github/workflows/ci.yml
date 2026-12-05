@@ -1,0 +1,31 @@
+# Continuous Integration: every push to main and every pull request runs the
+# React unit tests and a production build on GitHub. Render then deploys main
+# automatically (Continuous Deployment).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install client packages
+        run: npm ci --prefix client
+
+      - name: Unit tests (Vitest + React Testing Library)
+        run: npm --prefix client test
+
+      - name: Production build
+        run: npm --prefix client run build
