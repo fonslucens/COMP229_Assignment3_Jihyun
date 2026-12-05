@@ -42,6 +42,17 @@ describe("Layout navigation", () => {
     expect(screen.queryByRole("link", { name: "Sign In" })).not.toBeInTheDocument();
   });
 
+  test("an expired login (JWT exp in the past) is removed and the guest menu is shown", () => {
+    const toBase64Url = (obj) => btoa(JSON.stringify(obj)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+    const expiredToken = `${toBase64Url({ alg: "HS256", typ: "JWT" })}.${toBase64Url({ _id: "a1", role: "admin", exp: Math.floor(Date.now() / 1000) - 60 })}.signature`;
+    sessionStorage.setItem("jwt", JSON.stringify({ token: expiredToken, user: { _id: "a1", name: "Portfolio Admin", email: "admin@example.com", role: "admin" } }));
+    renderLayout();
+
+    expect(screen.getByRole("link", { name: "Sign In" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Messages" })).not.toBeInTheDocument();
+    expect(sessionStorage.getItem("jwt")).toBeNull();
+  });
+
   test("Sign Out clears the session and shows Sign In again", async () => {
     sessionStorage.setItem("jwt", JSON.stringify({ token: "test-token", user: { _id: "u1", name: "Test User", email: "user@example.com", role: "user" } }));
     signout.mockResolvedValue({ message: "signed out" });

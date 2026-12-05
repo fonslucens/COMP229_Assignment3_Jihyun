@@ -40,7 +40,7 @@ React (Vite) frontend connected to an Express + MongoDB backend with JWT authent
 
 ## Unit tests
 
-Vitest (Jest-compatible runner for Vite) + React Testing Library, 22 tests in `client/src/tests/`.
+Vitest (Jest-compatible runner for Vite) + React Testing Library, 23 tests in `client/src/tests/`.
 API modules are mocked, so the tests never call the real backend or change MongoDB.
 
 ```bash
