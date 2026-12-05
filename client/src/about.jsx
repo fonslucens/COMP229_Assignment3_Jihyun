@@ -17,6 +17,12 @@ export default function About() {
           {profile.aboutParagraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
+          {/* Assignment 4 CI/CD demo: new content added on the feature/about-update branch. */}
+          <p className="update-note">
+            <strong>Latest update (December 2026):</strong> this site is now tested with unit tests and
+            Cypress end-to-end tests. Each change is checked automatically on GitHub and deployed to
+            Render as soon as it is merged into the main branch.
+          </p>
           <div className="button-row">
             <a className="button" href={profile.resume} target="_blank" rel="noreferrer">View résumé (PDF)</a>
             <Link className="button secondary" to="/contact">Contact me</Link>
